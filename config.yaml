@@ -1,0 +1,43 @@
+# -- Model Configuration --
+model:
+  # Configuration for the custom Vision Transformer backbone
+  backbone:
+    img_size: 224
+    patch_size: 16
+    in_chans: 3
+    embed_dim: 768  # Base ViT size
+    depth: 12
+    n_heads: 12
+
+  # Configuration for the custom Vision Transformer predictor
+  predictor:
+    img_size: 224
+    patch_size: 16
+    in_chans: 3
+    embed_dim: 384  # Smaller embedding dimension
+    depth: 6
+    n_heads: 6
+
+# -- Data Configuration --
+data:
+  img_size: 224
+  patch_size: 16
+  masking:
+    context_scale_range: [0.85, 1.0]
+    target_scale_range: [0.15, 0.25]
+    target_aspect_ratio_range: [0.75, 1.5]
+    num_targets: 4
+
+# -- Training Configuration --
+training:
+  device: "cuda"
+  batch_size: 4 # Reduced for compatibility with smaller environments
+  epochs: 100
+  learning_rate: 0.001
+  ema_decay: 0.996
+  weight_decay: 0.04
+  beta1: 0.9
+  beta2: 0.99
+
+  print_interval: 1
+  max_steps: 5 # Run for a few steps to verify the script works

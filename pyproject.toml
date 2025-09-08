@@ -19,7 +19,8 @@ dependencies = [
     "accelerate",
     "datasets",
     "evaluate",
-    "markupsafe==2.1.5"
+    "markupsafe==2.1.5",
+    "pyyaml"
 ]
 
 [project.optional-dependencies]

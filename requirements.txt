@@ -350,6 +350,7 @@ pytz==2025.2
     # via pandas
 pyyaml==6.0.2
     # via
+    #   cv-project (pyproject.toml)
     #   accelerate
     #   datasets
     #   huggingface-hub
